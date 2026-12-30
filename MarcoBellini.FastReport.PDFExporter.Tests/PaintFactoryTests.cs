@@ -119,7 +119,7 @@ public sealed class PaintFactoryTests : IDisposable
     {
         using var brush = new LinearGradientBrush(new Rectangle(0, 0, 100, 50), Color.Red, Color.Blue, 0f)
         {
-            InterpolationColors = new ColorBlend
+            InterpolationColors = new ColorBlend(3)
             {
                 Colors = [Color.Red, Color.Lime, Color.Blue],
                 Positions = [0f, 0.5f, 1f]

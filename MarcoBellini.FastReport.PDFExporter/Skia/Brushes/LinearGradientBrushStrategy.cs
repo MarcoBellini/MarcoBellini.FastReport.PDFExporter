@@ -31,9 +31,19 @@ internal sealed class LinearGradientBrushStrategy : BrushStrategy<LinearGradient
 
     internal static (SKColor[] Colors, float[] Positions) GetStops(LinearGradientBrush brush)
     {
-        var interpolation = brush.InterpolationColors;
+        ColorBlend? interpolation = null;
+        try
+        {
+            // .NET 8 throws when InterpolationColors is read without a valid ColorBlend.
+            interpolation = brush.InterpolationColors;
+        }
+        catch (ArgumentException)
+        {
+        }
 
-        if (interpolation.Colors.Length > 1)
+        if (interpolation is not null &&
+            interpolation.Colors.Length > 1 &&
+            interpolation.Colors.Length == interpolation.Positions.Length)
             return (Array.ConvertAll(interpolation.Colors, SkiaConvert.ToSKColor), interpolation.Positions);
 
         var startColor = brush.LinearColors[0];
