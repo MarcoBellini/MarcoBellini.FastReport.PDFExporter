@@ -40,7 +40,7 @@ public partial class GenerateReportTest
         // add it to ReportTitle
         page1.ReportTitle.Objects.Add(text1);
 
-        var OutputPath = Path.Combine(Path.GetTempPath(), "SimpleReport.pdf");
+        var OutputPath = TempPdfPath("SimpleReport");
 
         Assert.True(report.Prepare(), "Cannot prepare the report");
 
@@ -62,7 +62,7 @@ public partial class GenerateReportTest
 
         report.Load("Reports/AdvancedReport.frx");
 
-        var OutputPath = Path.Combine(Path.GetTempPath(), "AdvancedReport.pdf");
+        var OutputPath = TempPdfPath("AdvancedReport");
 
         Assert.True(report.Prepare(), "Cannot prepare the report");
 
@@ -80,7 +80,7 @@ public partial class GenerateReportTest
 
         report.Load("Reports/BackgroundReport.frx");
 
-        var OutputPath = Path.Combine(Path.GetTempPath(), "BackgroundReport.pdf");
+        var OutputPath = TempPdfPath("BackgroundReport");
 
         Assert.True(report.Prepare(), "Cannot prepare the report");
 
@@ -119,7 +119,7 @@ public partial class GenerateReportTest
         using var report = CreateFeatureReport();
         using var pdfExport = new PDFExport();
 
-        var outputPath = Path.Combine(Path.GetTempPath(), "FeatureReport.pdf");
+        var outputPath = TempPdfPath("FeatureReport");
 
         Assert.True(report.Prepare(), "Cannot prepare the report");
 
@@ -213,6 +213,12 @@ public partial class GenerateReportTest
         gfx.FillRectangle(brush, 0, 0, 120, 80);
 
         return bitmap;
+    }
+
+    private static string TempPdfPath(string name)
+    {
+        var targetFramework = AppContext.TargetFrameworkName?.Replace('.', '_') ?? "unknown";
+        return Path.Combine(Path.GetTempPath(), $"{name}-{targetFramework}.pdf");
     }
 
     private static byte[] AssertValidPdf(byte[] pdf, int expectedPages)

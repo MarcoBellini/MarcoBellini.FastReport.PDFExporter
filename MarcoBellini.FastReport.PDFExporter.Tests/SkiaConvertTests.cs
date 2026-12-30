@@ -27,7 +27,7 @@ public class SkiaConvertTests
     [Fact]
     public void TestPointArrayConversion()
     {
-        var points = SkiaConvert.ToSKPoints([new Point(1, 2), new Point(3, 4)]);
+        var points = SkiaConvert.ToSKPoints(new[] { new Point(1, 2), new Point(3, 4) });
 
         Assert.Equal([new SKPoint(1, 2), new SKPoint(3, 4)], points);
     }

@@ -46,7 +46,7 @@ What changes for consumers:
 
 ## Requirements
 
-- .NET 8 or later
+- .NET 8.0, 9.0, 10.0, or 11.0
 - Windows OS (see [Platform Support](#platform-support-windows-only))
 - FastReport Open Source (compatible versions: **>=2026.1.4**)
 
@@ -210,15 +210,18 @@ It can be used in:
 ## Building and testing
 
 ```shell
-dotnet build -c Release
+dotnet build MarcoBellini.FastReport.PDFExporter\MarcoBellini.FastReport.PDFExporter.csproj -c Release
 ```
 
-The tests use xUnit v3 and can be run from Visual Studio or by launching the test executable:
+The project targets `net8.0-windows`, `net9.0-windows`, `net10.0-windows`, and `net11.0-windows`.
+The tests use xUnit v3 and run on the same target matrix:
 
 ```shell
-dotnet build MarcoBellini.FastReport.PDFExporter.Tests
-MarcoBellini.FastReport.PDFExporter.Tests\bin\Debug\net10.0-windows\MarcoBellini.FastReport.PDFExporter.Tests.exe
+dotnet test MarcoBellini.FastReport.PDFExporter.Tests\MarcoBellini.FastReport.PDFExporter.Tests.csproj -c Release
 ```
+
+The test project uses xUnit v3 with Microsoft.Testing.Platform, including when
+`dotnet test` is invoked with the .NET 10 or later SDK.
 
 ---
 
