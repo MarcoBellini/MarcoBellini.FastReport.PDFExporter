@@ -1,0 +1,38 @@
+name: Publish NuGet
+
+on:
+  release:
+    types: [published]
+
+jobs:
+  publish:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: |
+            8.0.x
+            9.0.x
+            10.0.x
+            11.0.x
+
+      - name: Test
+        run: dotnet test --solution MarcoBellini.FastReport.PDFExporter.sln -c Release
+
+      - name: Pack
+        run: dotnet pack MarcoBellini.FastReport.PDFExporter/MarcoBellini.FastReport.PDFExporter.csproj -c Release -o artifacts -p:Version=${{ github.event.release.tag_name }}
+
+      - name: NuGet login
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Push
+        run: dotnet nuget push "artifacts\*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
